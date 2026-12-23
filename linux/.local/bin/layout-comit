@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Launch the Comit work programs across the three monitors.
+
+source "$HOME/.config/i3/util/layout-lib.sh" || exit 1
+
+# TODO: replace the placeholders with real pages. Each list opens as tabs in one window.
+NOTION_PAGES=(
+  "https://www.notion.so/lorem-ipsum-1"
+  "https://www.notion.so/lorem-ipsum-2"
+)
+FIREFOX_TABS=(
+  "https://example.com/work-1"
+  "https://example.com/work-2"
+)
+
+# Center: terminal, work tabs and a private window
+setup_workspace 1 "$CENTER" stacking
+open_on 1 "wezterm" wezterm
+open_on 1 "^firefox" "$BROWSER" --new-window "${FIREFOX_TABS[0]}"
+for url in "${FIREFOX_TABS[@]:1}"; do
+  "$BROWSER" --new-tab "$url" >/dev/null 2>&1
+done
+open_on 1 "^firefox" "$BROWSER" --private-window
+
+# Left: Notion and a private window for demos
+setup_workspace 2 "$LEFT"
+open_on 2 "^brave" brave-browser --new-window "${NOTION_PAGES[@]}"
+open_on 2 "^brave" brave-browser --incognito --new-window
+
+# Right: Zoom, which shows a splash screen before its main window
+setup_workspace 3 "$RIGHT" stacking
+SETTLE=8 open_on 3 "^zoom" zoom
+
+i3-msg "workspace number 1" >/dev/null
