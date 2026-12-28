@@ -4,8 +4,7 @@
 source "$HOME/.config/i3/util/layout-lib.sh" || exit 1
 
 setup_workspace 1 "$CENTER" stacking
-open_on 1 "wezterm" wezterm
-open_on 1 "^firefox" "$BROWSER" --new-window "https://chat.openai.com/"
+open_on 1 "^brave" brave-browser --new-window
 
 setup_workspace 2 "$LEFT"
 open_on 2 "^firefox" "$BROWSER" --new-window
