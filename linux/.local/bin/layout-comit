@@ -15,7 +15,6 @@ FIREFOX_TABS=(
 
 # Center: terminal, work tabs and a private window
 setup_workspace 1 "$CENTER" stacking
-open_on 1 "wezterm" wezterm
 open_on 1 "^firefox" "$BROWSER" --new-window "${FIREFOX_TABS[0]}"
 for url in "${FIREFOX_TABS[@]:1}"; do
   "$BROWSER" --new-tab "$url" >/dev/null 2>&1
